@@ -4,6 +4,10 @@ server:
   http_listen_port: 3100
   grpc_listen_port: 9096
 
+distributor:
+  otlp:
+    enabled: true
+
 common:
   path_prefix: /loki
   storage:
