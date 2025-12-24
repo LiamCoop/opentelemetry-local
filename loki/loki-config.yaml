@@ -4,16 +4,13 @@ server:
   http_listen_port: 3100
   grpc_listen_port: 9096
 
-distributor:
-  otlp:
-    enabled: true
-
 common:
   path_prefix: /loki
   storage:
     filesystem:
       chunks_directory: /loki/chunks
       rules_directory: /loki/rules
+      directory: /tmp/loki
   replication_factor: 1
   ring:
     instance_addr: 127.0.0.1
@@ -36,6 +33,14 @@ limits_config:
   ingestion_burst_size_mb: 32
   per_stream_rate_limit: 8MB
   per_stream_rate_limit_burst: 16MB
+  allow_structured_metadata: true
+  volume_enabled: true
+  otlp_config:
+    resource_attributes:
+      attributes_config:
+        - action: index_label
+          attributes:
+            - service.name
 
 compactor:
   working_directory: /loki/compactor

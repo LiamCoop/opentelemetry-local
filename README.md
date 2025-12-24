@@ -152,3 +152,16 @@ docker-compose logs grafana
 docker-compose down -v
 docker-compose up -d
 ```
+
+# Railway stuff
+## Services
+
+- **Grafana** – UI at port 3000
+- **Loki** – Log aggregation
+- **OpenTelemetry Collector** – OTLP ingest
+
+## Notes
+
+- Loki uses ephemeral filesystem storage by default
+- For production, configure object storage
+- Grafana is anonymously accessible by default
